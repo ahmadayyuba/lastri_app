@@ -99,8 +99,13 @@ class AppStrings {
   static const String recapEmptyAction = 'Lihat Laporan Masuk';
   static const String recapPreviewSheetTitle = 'Pratinjau Laporan Atasan';
   static const String recapCopySummaryButton = 'Salin Ringkasan';
-  static const String recapExportPdfNote =
-      'Export PDF otomatis akan tersedia pada tahap integrasi akhir.';
+  static const String recapExportPdfButton = 'Export & Bagikan PDF';
+  static const String recapExportPdfError =
+      'Gagal membuat dokumen PDF rekap bulanan.';
+  static const String recapPdfHeaderTitle =
+      'LAPORAN REKAP OPERASIONAL & PERAWATAN ASET';
+  static const String recapPdfInstitutionName = 'Pondok Teknologi';
+  static const String recapPdfDetailSectionTitle = 'Daftar Rincian Laporan';
   static const String recapCopiedSuccess =
       'Ringkasan rekap disalin ke clipboard';
   static const String recapCloseButton = 'Tutup';

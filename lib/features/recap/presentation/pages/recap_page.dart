@@ -1,10 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:printing/printing.dart';
 import 'package:lastri_app/core/constants/app_strings.dart';
 import 'package:lastri_app/core/theme/app_dimensions.dart';
 import 'package:lastri_app/core/widgets/app_state_view.dart';
 import 'package:lastri_app/core/widgets/dark_action_card.dart';
+import 'package:lastri_app/features/recap/data/recap_pdf_generator.dart';
 import 'package:lastri_app/features/recap/domain/monthly_recap_entity.dart';
 import 'package:lastri_app/features/recap/presentation/widgets/category_breakdown_tile.dart';
 import 'package:lastri_app/features/recap/presentation/widgets/recap_period_selector.dart';
@@ -100,6 +102,22 @@ class _RecapPageState extends State<RecapPage> {
     return buffer.toString().trim();
   }
 
+  Future<void> _exportPdf(MonthlyRecapEntity recap) async {
+    try {
+      final bytes = await const RecapPdfGenerator().generate(recap);
+      final slug = recap.periodLabel.toLowerCase().replaceAll(' ', '_');
+      await Printing.sharePdf(
+        bytes: bytes,
+        filename: 'rekap_lastri_$slug.pdf',
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text(AppStrings.recapExportPdfError)),
+      );
+    }
+  }
+
   void _showPreviewSheet(MonthlyRecapEntity recap) {
     final summaryText = _buildSummaryText(recap);
     showModalBottomSheet<void>(
@@ -107,7 +125,7 @@ class _RecapPageState extends State<RecapPage> {
       isScrollControlled: true,
       builder: (sheetContext) {
         return SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppDimensions.spaceXl),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -122,13 +140,23 @@ class _RecapPageState extends State<RecapPage> {
                   summaryText,
                   style: Theme.of(sheetContext).textTheme.bodyMedium,
                 ),
-                const SizedBox(height: AppDimensions.spaceMd),
-                Text(
-                  AppStrings.recapExportPdfNote,
-                  style: Theme.of(sheetContext).textTheme.bodySmall,
-                ),
                 const SizedBox(height: AppDimensions.spaceLg),
-                ElevatedButton(
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(AppDimensions.minTapTarget),
+                  ),
+                  onPressed: () async {
+                    Navigator.of(sheetContext).pop();
+                    await _exportPdf(recap);
+                  },
+                  icon: const Icon(Icons.picture_as_pdf_rounded),
+                  label: const Text(AppStrings.recapExportPdfButton),
+                ),
+                const SizedBox(height: AppDimensions.spaceSm),
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(AppDimensions.minTapTarget),
+                  ),
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: summaryText));
                     if (!sheetContext.mounted) return;
@@ -144,6 +172,9 @@ class _RecapPageState extends State<RecapPage> {
                 ),
                 const SizedBox(height: AppDimensions.spaceSm),
                 TextButton(
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size.fromHeight(AppDimensions.minTapTarget),
+                  ),
                   onPressed: () => Navigator.of(sheetContext).pop(),
                   child: const Text(AppStrings.recapCloseButton),
                 ),

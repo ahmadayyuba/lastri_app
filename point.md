@@ -15,6 +15,8 @@
   - `material_ui: ^1.1.0`
   - `google_fonts: ^9.0.0`
   - `intl: ^0.20.3`
+  - `pdf: ^3.13.1`
+  - `printing: ^5.15.1`
 - **Catatan Penting SDK:** Pada Flutter 3.50+, `package:flutter/material.dart` berstatus *deprecated*. **Selalu gunakan `import 'package:material_ui/material_ui.dart';`** di file UI dan tema (kecuali file murni `Color` yang cukup pakai `import 'dart:ui';`).
 
 ## 3. Aturan Wajib (Strict Clean Code & Arsitektur)
@@ -71,9 +73,10 @@ Data awal di `LocalMonitoringRepository` terdiri dari 7 unit kendaraan:
 - `presentation/pages/`: `create_report_page.dart`, `report_list_page.dart` (terhubung ke tab `Laporan` Admin, serta `Lapor` & `Riwayat` Pelapor di `RoleShellPage`)
 
 ### `lib/features/recap/` (Selesai)
+- `data/`: `recap_pdf_generator.dart` (generator PDF A4 dengan kop Pondok Teknologi, ringkasan periode, tabel kategori & daftar laporan)
 - `domain/`: `category_recap_summary.dart`, `monthly_recap_entity.dart`
 - `presentation/widgets/`: `recap_period_selector.dart`, `recap_summary_hero.dart`, `category_breakdown_tile.dart`
-- `presentation/pages/`: `recap_page.dart` (terhubung ke tab indeks `2` `Rekap` Super Admin di `RoleShellPage`, lengkap dengan pratinjau & salin ringkasan)
+- `presentation/pages/`: `recap_page.dart` (terhubung ke tab indeks `2` `Rekap` Super Admin di `RoleShellPage`, lengkap dengan pratinjau, Export & Bagikan PDF via `Printing.sharePdf`, serta salin ringkasan)
 
 ### `lib/features/management/` (Selesai)
 - `presentation/widgets/`: `sticky_note_card.dart`, `category_management_tile.dart`, `add_category_sheet.dart`, `reporter_account_tile.dart`, `add_reporter_sheet.dart`
@@ -84,7 +87,7 @@ Data awal di `LocalMonitoringRepository` terdiri dari 7 unit kendaraan:
 
 ## 7. Langkah Selanjutnya (Roadmap Pengerjaan)
 
-### Prioritas 1 (Kerjakan Sekarang): Integrasi Supabase & Export PDF
+### Prioritas 1 (Kerjakan Sekarang): Integrasi Supabase
 - Skema tabel SQL + Row Level Security (RLS) sesuai `AppConstants`.
 - Implementasi `SupabaseAuthRepository`, `SupabaseMonitoringRepository`, `SupabaseReportRepository`, dan `SupabaseManagementRepository`, lalu tukar injeksi di `lib/main.dart`.
-- Upload foto bukti ke bucket `bukti-laporan` dan generate dokumen PDF laporan bulanan.
+- Upload foto bukti ke bucket `bukti-laporan`.
