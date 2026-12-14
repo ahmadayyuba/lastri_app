@@ -11,6 +11,7 @@ import 'package:lastri_app/features/auth/presentation/widgets/login_page.dart';
 import 'package:lastri_app/features/monitoring/domain/asset_unit_entity.dart';
 import 'package:lastri_app/features/monitoring/domain/monitoring_repository.dart';
 import 'package:lastri_app/features/monitoring/presentation/pages/monitoring_page.dart';
+import 'package:lastri_app/features/recap/presentation/pages/recap_page.dart';
 import 'package:lastri_app/features/reports/domain/report_entity.dart';
 import 'package:lastri_app/features/reports/domain/report_repository.dart';
 import 'package:lastri_app/features/reports/presentation/pages/create_report_page.dart';
@@ -36,6 +37,7 @@ class RoleShellPage extends StatefulWidget {
 
 class _RoleShellPageState extends State<RoleShellPage> {
   int _selectedIndex = 0;
+  int _reportsRefreshTick = 0;
   late Future<List<AssetUnitEntity>> _assetsFuture;
   late Future<List<ReportEntity>> _reportsFuture;
 
@@ -62,6 +64,7 @@ class _RoleShellPageState extends State<RoleShellPage> {
 
   void _reloadReports() {
     setState(() {
+      _reportsRefreshTick++;
       _reportsFuture = _loadReports();
     });
   }
@@ -180,11 +183,10 @@ class _RoleShellPageState extends State<RoleShellPage> {
                     onEmptyAction: () => setState(() => _selectedIndex = 0),
                     onVerifyReport: _verifyReport,
                   ),
-                  AppStateView.empty(
-                    title: 'Siap Menyusun Rekap',
-                    message: 'Halaman Rekap Bulanan & Export PDF akan dirakit pada tahap fitur berikutnya.',
-                    actionLabel: 'Kembali ke Pantau',
-                    onAction: () => setState(() => _selectedIndex = 0),
+                  RecapPage(
+                    reportRepository: widget.reportRepository,
+                    refreshTick: _reportsRefreshTick,
+                    onViewReportsTap: () => setState(() => _selectedIndex = 1),
                   ),
                   AppStateView.empty(
                     title: 'Kelola Kategori & Pelapor',

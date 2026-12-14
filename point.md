@@ -70,18 +70,20 @@ Data awal di `LocalMonitoringRepository` terdiri dari 7 unit kendaraan:
 - `presentation/widgets/`: `category_chip_row.dart`, `unit_selector_grid.dart`, `photo_upload_box.dart`, `report_item_card.dart`
 - `presentation/pages/`: `create_report_page.dart`, `report_list_page.dart` (terhubung ke tab `Laporan` Admin, serta `Lapor` & `Riwayat` Pelapor di `RoleShellPage`)
 
+### `lib/features/recap/` (Selesai)
+- `domain/`: `category_recap_summary.dart`, `monthly_recap_entity.dart`
+- `presentation/widgets/`: `recap_period_selector.dart`, `recap_summary_hero.dart`, `category_breakdown_tile.dart`
+- `presentation/pages/`: `recap_page.dart` (terhubung ke tab indeks `2` `Rekap` Super Admin di `RoleShellPage`, lengkap dengan pratinjau & salin ringkasan)
+
 ### Entry & Test
 - `lib/main.dart`, `test/widget_test.dart` (terintegrasi DI `AuthRepository`, `MonitoringRepository`, `ReportRepository`)
 
 ## 7. Langkah Selanjutnya (Roadmap Pengerjaan)
 
-### Prioritas 1 (Kerjakan Sekarang): Fitur Rekap Bulanan (`lib/features/recap/`)
-- Khusus Super Admin (tab indeks `2`): pemilih periode bulan, ringkasan statistik & total biaya per kategori, pratinjau laporan atasan, dan tombol Export PDF.
-
-### Prioritas 2: Fitur Kelola Sistem (`lib/features/management/`)
+### Prioritas 1 (Kerjakan Sekarang): Fitur Kelola Sistem (`lib/features/management/`)
 - Khusus Super Admin (tab indeks `3`): kelola kategori laporan dinamis (tambah/nonaktifkan kategori), kelola akun pelapor/santri, serta komponen `sticky_note_card.dart` untuk catatan papan monitoring.
 
-### Prioritas 3: Integrasi Supabase & Export PDF
+### Prioritas 2: Integrasi Supabase & Export PDF
 - Skema tabel SQL + Row Level Security (RLS) sesuai `AppConstants`.
 - Implementasi `SupabaseAuthRepository`, `SupabaseMonitoringRepository`, `SupabaseReportRepository`, dan `SupabaseManagementRepository`, lalu tukar injeksi di `lib/main.dart`.
 - Upload foto bukti ke bucket `bukti-laporan` dan generate dokumen PDF laporan bulanan.

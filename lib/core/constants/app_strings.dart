@@ -77,4 +77,31 @@ class AppStrings {
   static const String createFirstReportAction = 'Kirim Laporan';
   static const String reportsLoadError =
       'Gagal memuat daftar laporan dari penyimpanan.';
+
+  // Fitur Rekap Bulanan
+  static const String recapPageTitle = 'Rekap Bulanan';
+  static const String recapPageSubtitle =
+      'Ringkasan laporan & pengeluaran operasional per periode.';
+  static const String recapPeriodPreviousTooltip = 'Bulan sebelumnya';
+  static const String recapPeriodNextTooltip = 'Bulan berikutnya';
+  static const String recapTotalCostEyebrow = 'Total Pengeluaran';
+  static const String recapVerifiedCountLabel = 'Laporan terverifikasi';
+  static const String recapTotalReportsLabel = 'Total laporan';
+  static const String recapPreviewActionTitle = 'Pratinjau & Bagikan Rekap';
+  static const String recapPreviewActionSubtitle =
+      'Siapkan ringkasan laporan bulanan untuk atasan';
+  static const String recapPreviewTooltip = 'Buka pratinjau rekap';
+  static const String recapCategorySectionTitle = 'Rincian per Kategori';
+  static const String recapReportCountSuffix = 'laporan';
+  static const String recapEmptyTitle = 'Belum Ada Data Rekap';
+  static const String recapEmptyMessage =
+      'Belum ada laporan operasional pada periode bulan ini.';
+  static const String recapEmptyAction = 'Lihat Laporan Masuk';
+  static const String recapPreviewSheetTitle = 'Pratinjau Laporan Atasan';
+  static const String recapCopySummaryButton = 'Salin Ringkasan';
+  static const String recapExportPdfNote =
+      'Export PDF otomatis akan tersedia pada tahap integrasi akhir.';
+  static const String recapCopiedSuccess =
+      'Ringkasan rekap disalin ke clipboard';
+  static const String recapCloseButton = 'Tutup';
 }
