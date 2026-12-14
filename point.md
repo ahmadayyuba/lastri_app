@@ -75,15 +75,16 @@ Data awal di `LocalMonitoringRepository` terdiri dari 7 unit kendaraan:
 - `presentation/widgets/`: `recap_period_selector.dart`, `recap_summary_hero.dart`, `category_breakdown_tile.dart`
 - `presentation/pages/`: `recap_page.dart` (terhubung ke tab indeks `2` `Rekap` Super Admin di `RoleShellPage`, lengkap dengan pratinjau & salin ringkasan)
 
+### `lib/features/management/` (Selesai)
+- `presentation/widgets/`: `sticky_note_card.dart`, `category_management_tile.dart`, `add_category_sheet.dart`, `reporter_account_tile.dart`, `add_reporter_sheet.dart`
+- `presentation/pages/`: `management_page.dart` (terhubung ke tab indeks `3` `Kelola` Super Admin di `RoleShellPage`)
+
 ### Entry & Test
 - `lib/main.dart`, `test/widget_test.dart` (terintegrasi DI `AuthRepository`, `MonitoringRepository`, `ReportRepository`)
 
 ## 7. Langkah Selanjutnya (Roadmap Pengerjaan)
 
-### Prioritas 1 (Kerjakan Sekarang): Fitur Kelola Sistem (`lib/features/management/`)
-- Khusus Super Admin (tab indeks `3`): kelola kategori laporan dinamis (tambah/nonaktifkan kategori), kelola akun pelapor/santri, serta komponen `sticky_note_card.dart` untuk catatan papan monitoring.
-
-### Prioritas 2: Integrasi Supabase & Export PDF
+### Prioritas 1 (Kerjakan Sekarang): Integrasi Supabase & Export PDF
 - Skema tabel SQL + Row Level Security (RLS) sesuai `AppConstants`.
 - Implementasi `SupabaseAuthRepository`, `SupabaseMonitoringRepository`, `SupabaseReportRepository`, dan `SupabaseManagementRepository`, lalu tukar injeksi di `lib/main.dart`.
 - Upload foto bukti ke bucket `bukti-laporan` dan generate dokumen PDF laporan bulanan.

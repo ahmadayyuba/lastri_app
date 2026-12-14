@@ -104,4 +104,42 @@ class AppStrings {
   static const String recapCopiedSuccess =
       'Ringkasan rekap disalin ke clipboard';
   static const String recapCloseButton = 'Tutup';
+
+  // Fitur Kelola Sistem
+  static const String managementPageTitle = 'Kelola Sistem';
+  static const String managementPageSubtitle =
+      'Atur kategori laporan fleksibel, akun pelapor, dan catatan papan.';
+  static const String stickyNoteTitle = 'Catatan Papan Monitoring';
+  static const String stickyNoteContent =
+      'Pantau rutin servis berkala unit kendaraan pondok dan pastikan setiap nota terlampir.';
+  static const String categoryManagementSectionTitle =
+      'Kelola Kategori Laporan';
+  static const String addCategoryButton = 'Tambah Kategori';
+  static const String requiresUnitBadge = 'Wajib pilih unit';
+  static const String generalCategoryBadge = 'Umum / Tanpa unit';
+  static const String categoryActiveLabel = 'Aktif';
+  static const String categoryInactiveLabel = 'Nonaktif';
+  static const String categoryAddedSuccess = 'Kategori baru berhasil ditambahkan';
+  static const String categoryStatusUpdatedSuccess =
+      'Status kategori diperbarui';
+  static const String addCategorySheetTitle = 'Tambah Kategori Baru';
+  static const String categoryNameLabel = 'Nama Kategori';
+  static const String categoryNameHint = 'Contoh: Perawatan AC & Listrik';
+  static const String categoryNameRequiredError = 'Nama kategori wajib diisi';
+  static const String requiresAssetUnitTitle = 'Wajib Pilih Unit Aset';
+  static const String requiresAssetUnitSubtitle =
+      'Pelapor harus memilih kendaraan/unit saat melapor';
+  static const String saveCategoryButton = 'Simpan Kategori';
+  static const String reporterSectionTitle = 'Daftar Akun Pelapor';
+  static const String addReporterButton = 'Tambah Pelapor';
+  static const String emptyReportersTitle = 'Belum Ada Akun Pelapor';
+  static const String emptyReportersMessage =
+      'Tambahkan akun pelapor agar dapat mengirim laporan lapangan.';
+  static const String addReporterSheetTitle = 'Tambah Akun Pelapor';
+  static const String reporterNameLabel = 'Nama Lengkap';
+  static const String reporterNameHint = 'Masukkan nama pelapor';
+  static const String reporterNameRequiredError = 'Nama pelapor wajib diisi';
+  static const String saveReporterButton = 'Simpan Pelapor';
+  static const String reporterAddedSuccess = 'Akun pelapor berhasil ditambahkan';
+  static const String managementLoadError = 'Gagal memuat data kelola sistem.';
 }

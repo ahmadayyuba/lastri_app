@@ -10,4 +10,15 @@ class ReportCategoryEntity {
     required this.requiresAssetUnit,
     this.isActive = true,
   });
+
+  ReportCategoryEntity copyWith({
+    bool? isActive,
+  }) {
+    return ReportCategoryEntity(
+      id: id,
+      name: name,
+      requiresAssetUnit: requiresAssetUnit,
+      isActive: isActive ?? this.isActive,
+    );
+  }
 }

@@ -26,11 +26,40 @@ class LocalReportRepository implements ReportRepository {
     ),
   ];
 
+  final List<ReportCategoryEntity> _categories = List.of(_defaultCategories);
   final List<ReportEntity> _reports = [];
 
   @override
   Future<List<ReportCategoryEntity>> getActiveCategories() async {
-    return _defaultCategories.where((item) => item.isActive).toList();
+    return _categories.where((item) => item.isActive).toList();
+  }
+
+  @override
+  Future<List<ReportCategoryEntity>> getAllCategories() async {
+    return List.unmodifiable(_categories);
+  }
+
+  @override
+  Future<void> addCategory({
+    required String name,
+    required bool requiresAssetUnit,
+  }) async {
+    _categories.add(
+      ReportCategoryEntity(
+        id: 'cat-${DateTime.now().millisecondsSinceEpoch}',
+        name: name.trim(),
+        requiresAssetUnit: requiresAssetUnit,
+      ),
+    );
+  }
+
+  @override
+  Future<void> toggleCategoryStatus(String categoryId) async {
+    final index = _categories.indexWhere((item) => item.id == categoryId);
+    if (index == -1) return;
+    _categories[index] = _categories[index].copyWith(
+      isActive: !_categories[index].isActive,
+    );
   }
 
   @override

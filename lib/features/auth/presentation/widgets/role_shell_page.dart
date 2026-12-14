@@ -8,6 +8,7 @@ import 'package:lastri_app/features/auth/domain/auth_repository.dart';
 import 'package:lastri_app/features/auth/domain/user_entity.dart';
 
 import 'package:lastri_app/features/auth/presentation/widgets/login_page.dart';
+import 'package:lastri_app/features/management/presentation/pages/management_page.dart';
 import 'package:lastri_app/features/monitoring/domain/asset_unit_entity.dart';
 import 'package:lastri_app/features/monitoring/domain/monitoring_repository.dart';
 import 'package:lastri_app/features/monitoring/presentation/pages/monitoring_page.dart';
@@ -188,11 +189,9 @@ class _RoleShellPageState extends State<RoleShellPage> {
                     refreshTick: _reportsRefreshTick,
                     onViewReportsTap: () => setState(() => _selectedIndex = 1),
                   ),
-                  AppStateView.empty(
-                    title: 'Kelola Kategori & Pelapor',
-                    message: 'Halaman pengaturan kategori fleksibel dan akun santri akan dirakit berikutnya.',
-                    actionLabel: 'Kembali ke Pantau',
-                    onAction: () => setState(() => _selectedIndex = 0),
+                  ManagementPage(
+                    authRepository: widget.authRepository,
+                    reportRepository: widget.reportRepository,
                   ),
                 ]
               : [

@@ -9,4 +9,11 @@ abstract class AuthRepository {
   });
 
   Future<void> signOut();
+
+  Future<List<UserEntity>> getReporters();
+
+  Future<void> addReporter({
+    required String fullName,
+    required String email,
+  });
 }
